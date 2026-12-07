@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\CanImpersonate;
+
 return [
     'fontawesomekit_url' => 'https://kit.fontawesome.com/0bde3bbac3.js',
 
@@ -20,6 +22,13 @@ return [
 
     'filepond_temporary_files_disk' => 'local',
     'filepond_temporary_files_path' => 'filepond',
+
+    // Only platform administrators may start login-as. Referencing the class
+    // directly avoids exposing a global middleware alias.
+    'login_as_route_middleware' => [CanImpersonate::class],
+
+    // Login-as is disabled in production unless explicitly enabled.
+    'login_as_enabled_in_production' => false,
 
     // Gates all blue-admin /admin routes (alias registered in bootstrap/app.php).
     'admin_middleware' => 'admin',

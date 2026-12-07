@@ -20,7 +20,6 @@ use App\Http\Controllers\BuildDashboardController;
 use App\Http\Controllers\DemoLoginController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\ImpersonateController;
 use App\Http\Controllers\RozeHesjeController;
 use App\Http\Controllers\StyleguideController;
 use App\Http\Controllers\VolunteerController;
@@ -312,13 +311,6 @@ if (! app()->isProduction()) {
         return view('emails.group-update', ['changes' => collect([$result])]);
     })->name('prototype.mail.group-update');
 }
-
-Route::middleware(['auth'])->prefix('admin')->group(function (): void {
-    Route::post('impersonate/{user}', [ImpersonateController::class, 'start'])
-        ->name('admin.impersonate.start');
-    Route::post('impersonate/stop', [ImpersonateController::class, 'stop'])
-        ->name('admin.impersonate.stop');
-});
 
 Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', fn () => view('admin.dashboard'))->name('dashboard');
