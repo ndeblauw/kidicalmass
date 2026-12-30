@@ -23,6 +23,7 @@
         "livewire-development",
         "tailwindcss-development",
         "blue-admin-backend",
+        "migrate-from-blueadmin2",
         "medialibrary-development",
         "debugging-output-and-previewing-html-using-ray"
     ]

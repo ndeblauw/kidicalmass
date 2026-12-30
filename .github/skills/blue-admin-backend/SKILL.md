@@ -256,10 +256,25 @@ Properties you can set on your `app/BlueAdmin/Xxx.php` config class:
 | `$attributesToShow` | array | null | Column names to display in show view (null = auto-detect from model attributes) |
 | `$index_load` | array | `[]` | Eager-load relations for the index view (e.g., `['media', 'collaborator']`) |
 | `$show_load` | array | `[]` | Eager-load relations for the show view |
+| `$use_livewire_index` | bool | `false` | Use paginated Livewire `IndexTable` (`ba-index-table`) instead of loading `Model::all()` + client-side DataTables |
+| `$defaultSortColumn` | string | `''` | Default sort column when `$use_livewire_index = true` (defaults to first sortable column) |
+| `$defaultSortDirection` | string | `'asc'` | Default sort direction (`'asc'` or `'desc'`) when `$use_livewire_index = true` |
 | `$use_ajax_index` | bool | `false` | Use server-side DataTables AJAX index (routes to `ApiIndexController`) |
 | `$has_policy` | bool | `false` | Enable Laravel policy check for this model |
 | `$afterCreate` | string | null | Redirect target after create: `'index'` or `'show'` |
 | `$afterEdit` | string | null | Redirect target after edit: `'index'` or `'show'` |
+
+### Paginated Livewire Index Tables (`$use_livewire_index = true`)
+
+For large datasets where loading `Model::all()` into client-side DataTables is slow, enable `$use_livewire_index = true` on the `BlueAdminModel` config class:
+
+- `$indexTableColumns` accepts plain field names (`['name', 'email']`), `field => label` pairs (`['name' => 'Naam', 'author.name' => 'Auteur']`), or `field => ['label' => '...', 'sortable' => true, 'searchable' => true, 'cell_view' => '...']`.
+- Override `indexQuery(Builder $query): Builder` on the `BlueAdminModel` to select specific columns, add `withCount()` aggregates, or attach scopes.
+- Override `applyIndexSearch(Builder $query, string $search, string $escaped): Builder` for custom search logic (note: default search uses `LIKE ? ESCAPE '!'`).
+- Optional Blade customization partials in `resources/views/admin/{modelsname}/`:
+  - `_cell_{column}.blade.php` — custom cell markup for one column (`$model`, `$config`)
+  - `_index_row.blade.php` — custom row markup (`$model`, `$config`, `$hasForm`)
+  - `_index_filters.blade.php` — extra filter controls in the table toolbar
 
 ## x-ba-* Components Reference
 
